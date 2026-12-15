@@ -184,11 +184,14 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.045em; line-heig
 .career-timeline strong { color: var(--text); font-weight: 600; }
 .contact, .site-footer { background: var(--text); color: var(--background); }
 .contact .section-content { color: #c1c8b9; }
-.contact-link { display: inline-block; margin-top: 1.25rem; padding: 0.75rem 1rem; background: var(--accent); color: var(--text); text-decoration: none; }
 .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.25rem; }
-.contact-actions .contact-link { margin-top: 0; }
+.contact-icon { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #67745a; border-radius: 50%; }
+.contact-icon img { display: block; }
+.contact-icon:hover { background: #34402b; border-color: var(--accent); }
 .site-footer { border-top: 1px solid #41483b; padding-block: 1.25rem; }
-.footer-content { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.875rem; }
+.footer-content { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.875rem; }
+.build-credit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; color: #c1c8b9; font-size: 0.75rem; }
+.build-credit img { display: block; }
 
 /* A keyboard shortcut to the main content, visible when focused. */
 .skip-link { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.75rem; background: var(--text); color: var(--accent); transform: translateY(-200%); }
