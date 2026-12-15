@@ -1,0 +1,33 @@
+FIRST CHECKPOINT: open the page and change one sentence.
+
+1. In VS Code, choose File > Open Folder and select this portfolio-starter folder.
+2. Open index.html in VS Code to see the content.
+3. In Finder, double-click index.html to open it in your browser.
+   This starter works directly from the file. No installation or terminal is needed.
+4. Return to VS Code. Find the paragraph with class="intro-sentence".
+5. Change a few words between its opening <p ...> and closing </p> tags.
+6. Press Command+S to save. Return to the browser and press Command+R.
+
+Success: your new wording appears. That is the first checkpoint.
+
+WHAT THE FILES DO
+index.html = content, section order, and links.
+styles.css = colors, fonts, spacing, and phone layout.
+
+THIS IS A STARTER
+About contains its opening paragraphs; Journey and Selected Work are placeholders.
+We will add the timeline, publication entries, and carousel in small sessions.
+No JavaScript is necessary yet. Nothing has been published or connected to a repository.
+
+IF IT LOOKS WRONG
+Plain text with no styling: check that styles.css is beside index.html and keeps that exact name.
+Old wording: save in VS Code, then refresh the browser.
+An accidental edit: Command+Z undoes it.
+
+COPILOT PROMPT YOU CAN USE
+"I am refreshing my HTML and CSS skills. Explain this selected block in plain language.
+Do not edit files. Give me one small exercise and describe the expected result."
+
+LATER: GITHUB PAGES
+These files use relative paths so they can live at an account or project Pages address.
+Once the first version is ready, we will choose the repository and publishing setup together.

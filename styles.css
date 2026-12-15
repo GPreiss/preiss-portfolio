@@ -1,0 +1,271 @@
+/* Our palette. Changing one value updates it everywhere it is used. */
+:root {
+  --background: #f7f7f0;
+  --text: #20241f;
+  --muted: #596052;
+  --line: #d8dbcf;
+  --accent: #dfff91;
+}
+
+/* A small foundation shared by the whole page. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+h1, h2, p { margin: 0; }
+p + p { margin-top: 1rem; }
+a { color: inherit; text-underline-offset: 0.25em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+
+/* Keep content centered, with breathing room at both edges. */
+.container {
+  width: min(100% - 3rem, 1160px);
+  margin-inline: auto;
+}
+.site-header { border-bottom: 1px solid var(--line); }
+.navigation, .navigation-links { display: flex; align-items: center; flex-wrap: wrap; }
+.navigation { gap: 1.5rem; padding-block: 1rem; }
+.navigation-links { gap: 0.25rem 1.5rem; }
+.navigation-links a { padding-block: 0.6rem; font-size: 0.875rem; text-decoration: none; }
+.monogram {
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  background: var(--text);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+.eyebrow { font-family: monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Introduction: two columns on larger screens. */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding-block: 4.5rem;
+}
+h1 { margin-block: 2rem; font-size: clamp(4rem, 8vw, 7rem); line-height: 0.95; letter-spacing: -0.065em; }
+.intro-sentence { max-width: 32rem; font-size: 1.25rem; color: var(--muted); }
+.personal-mark {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  aspect-ratio: 1;
+  padding: 1.5rem;
+  background: var(--text);
+  color: var(--accent);
+}
+.portrait-frame {
+  position: relative;
+  width: 74%;
+  margin: 1.5rem auto;
+}
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+/* Three stationary arcs with staggered breaks around the portrait. */
+.portrait-ring {
+  position: absolute;
+  border: 1px solid #91a96a;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.portrait-ring-inner {
+  inset: -8px;
+  mask-image: conic-gradient(from 25deg, transparent 0deg 24deg, #000 24deg 210deg, transparent 210deg 226deg, #000 226deg 360deg);
+}
+.portrait-ring-middle {
+  inset: -16px;
+  border-color: #7b9259;
+  mask-image: conic-gradient(from 95deg, transparent 0deg 32deg, #000 32deg 245deg, transparent 245deg 264deg, #000 264deg 360deg);
+}
+.portrait-ring-outer {
+  inset: -24px;
+  border-color: #657947;
+  mask-image: conic-gradient(from 180deg, transparent 0deg 22deg, #000 22deg 165deg, transparent 165deg 195deg, #000 195deg 360deg);
+}
+
+/* Repeated sections: heading on the left, content on the right. */
+.page-section { border-top: 1px solid var(--line); padding-block: 3.5rem; }
+.section-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.045em; line-height: 1.15; }
+.section-content { min-width: 0; color: var(--muted); }
+.section-intro { margin-bottom: 1.25rem; font-size: 1.4rem; line-height: 1.4; color: var(--text); }
+/* About fills its column, aligned with the hero's right edge. */
+#about .section-content {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  line-height: 1.7;
+}
+#about .section-content p { margin: 0; }
+.draft-note { max-width: 42rem; }
+/* Journey: an ordered timeline; each role can reveal more detail. */
+.career-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.career-timeline > li {
+  position: relative;
+  border-left: 1px solid #aab29e;
+  margin-left: 0.4rem;
+  padding: 0 0 2.5rem 1.75rem;
+}
+.career-timeline > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.career-timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  left: -0.35rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 1px solid #687454;
+  border-radius: 50%;
+  background: var(--background);
+}
+.career-timeline > li:first-child::before { background: var(--accent); }
+.career-timeline .role-company {
+  margin: 0 0 0.4rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.career-timeline h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+.career-timeline details { margin-top: 0.75rem; }
+.career-timeline .role-dates {
+  margin: -0.25rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.career-timeline .role-descriptor {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+.career-timeline h4 {
+  margin: 1.75rem 0 0.75rem;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.career-timeline summary {
+  width: fit-content;
+  padding-block: 0.5rem;
+  cursor: pointer;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.career-timeline summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.career-timeline details ul { margin: 0.75rem 0 0; padding-left: 1.25rem; }
+.career-timeline details li + li { margin-top: 0.75rem; }
+.career-timeline strong { color: var(--text); font-weight: 600; }
+.contact, .site-footer { background: var(--text); color: var(--background); }
+.contact .section-content { color: #c1c8b9; }
+.contact-link { display: inline-block; margin-top: 1.25rem; padding: 0.75rem 1rem; background: var(--accent); color: var(--text); text-decoration: none; }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.25rem; }
+.contact-actions .contact-link { margin-top: 0; }
+.site-footer { border-top: 1px solid #41483b; padding-block: 1.25rem; }
+.footer-content { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.875rem; }
+
+/* A keyboard shortcut to the main content, visible when focused. */
+.skip-link { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.75rem; background: var(--text); color: var(--accent); transform: translateY(-200%); }
+.skip-link:focus { transform: translateY(0); }
+
+/* On phones and smaller windows, put the columns one below the other. */
+@media (max-width: 720px) {
+  .hero, .section-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .hero { padding-block: 3rem; }
+  .personal-mark { width: min(100%, 360px); }
+  .page-section { padding-block: 2.5rem; }
+  .navigation { align-items: flex-start; }
+  .navigation-links { flex: 1; gap: 0.25rem 1rem; }
+}
+
+/* Selected Work: original previews, resource links, and photo carousel. */
+.supporting-links { font-size: 0.875rem; }
+.resource-link {
+  color: #2875b8;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.resource-link:hover { color: #18578e; }
+.work-content > .section-intro { margin-bottom: 2rem; }
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.work-entry { min-width: 0; }
+.work-entry-wide { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.work-content h3 { margin: 0 0 0.75rem; color: var(--text); font-size: 1.25rem; line-height: 1.4; }
+.work-content h4 { margin: 0.5rem 0; color: var(--text); font-size: 1.0625rem; line-height: 1.5; }
+.work-content .work-type { margin: 0 0 0.75rem; font-size: 0.75rem; letter-spacing: 0.07em; text-transform: uppercase; }
+.work-cover { display: flex; align-items: center; min-height: 12rem; padding: 1.5rem; margin-bottom: 1.25rem; color: var(--text); font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.15; letter-spacing: -0.035em; }
+.work-cover-lime { background: #e3f2b4; }
+.work-cover-purple { background: #ded9f6; }
+.work-entry > a { display: inline-block; margin-top: 1rem; padding-block: 0.5rem; }
+.work-content .work-credit { font-size: 0.875rem; }
+.work-subsection { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.photo-slides figure { margin: 1.5rem 0 0; }
+.photo-slides figure[hidden], .carousel-controls[hidden] { display: none; }
+.photo-slides img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #e7e8e0; }
+.photo-slides .photo-portrait img { object-fit: contain; }
+.photo-slides figcaption { margin-top: 0.75rem; font-size: 0.875rem; }
+.carousel-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.carousel-controls button { display: grid; place-items: center; padding: 0.25rem; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.carousel-controls button:hover { color: #2875b8; }
+.carousel-controls button:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.carousel-controls span { font-size: 0.875rem; }
+.carousel-controls button span { font-size: 2rem; font-weight: 700; line-height: 1; }
+@media (max-width: 900px) { .work-grid { grid-template-columns: 1fr; } }
+
+/* Whole-card links: muted imagery, clear labels, color on hover or focus. */
+.selected-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.more-work { margin-top: 1.25rem; }
+.more-work > summary { width: fit-content; padding-block: 0.75rem; color: var(--text); cursor: pointer; text-decoration: underline; text-underline-offset: 0.25em; }
+.more-work > summary:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.more-work > .selected-card-grid { margin-top: 1rem; }
+.personal-writing { margin-top: 2rem; }
+.personal-writing ul { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.personal-writing li { padding-block: 0.4rem; }
+.personal-writing a { color: var(--text); font-weight: 600; }
+.writing-meta { display: block; margin-top: 0.1rem; font-size: 0.875rem; }
+.selected-card { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 20rem; overflow: hidden; padding: 1.5rem; background: #25332b; color: #fff; text-decoration: none; }
+.selected-card .card-art { position: absolute; z-index: -2; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); opacity: 0.7; transition: filter 220ms ease, opacity 220ms ease; }
+.selected-card::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(12,20,17,.18), rgba(12,20,17,.85) 48%, rgba(12,20,17,.97)); }
+.card-manufacturing .card-art { background: repeating-linear-gradient(90deg, transparent 0 32px, #a4c5b3 33px 34px), repeating-linear-gradient(0deg, #416555 0 32px, #a4c5b3 33px 34px); }
+.card-early-access .card-art { background: repeating-radial-gradient(circle at 80% 10%, #687895 0 22px, #b0b6d6 23px 24px, #687895 25px 48px); }
+.card-feature-career .card-art { background: repeating-linear-gradient(135deg, #6c708c 0 30px, #a5aac8 31px 32px, #6c708c 33px 64px); }
+.card-feature-solutions .card-art { background: repeating-radial-gradient(circle at 10% 0%, #48745b 0 24px, #a4c5b3 25px 26px, #48745b 27px 52px); }
+.card-feature-interview .card-art { background: repeating-linear-gradient(45deg, #637e86 0 40px, #a9c1c8 41px 42px, #637e86 43px 82px); }
+.card-copy { width: 100%; }
+.card-category { display: block; color: #e1e8df; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.work-content .selected-card h3 { color: #fff; font-size: 1.3rem; line-height: 1.3; }
+.work-content .selected-card p { color: #e1e8df; margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+.card-action { display: inline-block; margin-top: 1.25rem; color: #dfff91; font-size: 0.875rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+.selected-card:hover .card-art, .selected-card:focus-visible .card-art { filter: grayscale(0); opacity: 1; }
+.selected-card:focus-visible { outline: 3px solid #2875b8; outline-offset: 4px; }
+@media (hover: none) { .selected-card .card-art { filter: grayscale(.3); opacity: .9; } }
+@media (max-width: 540px) { .selected-card-grid { grid-template-columns: 1fr; } .selected-card { min-height: 18rem; } }
+@media (prefers-reduced-motion: reduce) { .selected-card .card-art { transition: none; } }
+
