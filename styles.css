@@ -258,7 +258,8 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.045em; line-heig
 .selected-card::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(12,20,17,.18), rgba(12,20,17,.85) 48%, rgba(12,20,17,.97)); }
 .card-manufacturing .card-art { background: repeating-linear-gradient(90deg, transparent 0 32px, #a4c5b3 33px 34px), repeating-linear-gradient(0deg, #416555 0 32px, #a4c5b3 33px 34px); }
 .card-book-club { grid-column: 1 / -1; min-height: 17rem; }
-.card-book-club .card-art { background: repeating-linear-gradient(90deg, #4f78a7 0 70px, #d88629 70px 110px, #4c6a3d 110px 170px, #dd9c9a 170px 220px, #c95743 220px 260px); }
+.card-book-club .card-art { object-position: center top; transition: filter 220ms ease, opacity 220ms ease, transform 220ms ease; }
+.card-book-club:hover .card-art, .card-book-club:focus-within .card-art { transform: scale(1.025); }
 .card-book-club .card-copy { max-width: 65ch; }
 .card-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
 .card-links a { min-height: 44px; display: inline-flex; align-items: center; }
@@ -277,5 +278,5 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -0.045em; line-heig
 .selected-card:focus-visible { outline: 3px solid #2875b8; outline-offset: 4px; }
 @media (hover: none) { .selected-card .card-art { filter: grayscale(.3); opacity: .9; } }
 @media (max-width: 540px) { .selected-card-grid { grid-template-columns: 1fr; } .selected-card { min-height: 18rem; } }
-@media (prefers-reduced-motion: reduce) { .selected-card .card-art { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .selected-card .card-art { transition: none; transform: none; } }
 
